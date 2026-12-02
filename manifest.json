@@ -1,0 +1,19 @@
+{
+  "name": "Chuyển Đổi Nhạc Sang MP3",
+  "short_name": "Đổi Nhạc MP3",
+  "description": "Công cụ chuyển đổi file MP4, M4A sang MP3 để chuẩn bị nhạc duyệt văn nghệ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#059669",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

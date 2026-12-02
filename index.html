@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Chuyển Đổi Nhạc MP3 - Dành Cho Văn Nghệ</title>
+<meta name="description" content="Công cụ chuyển đổi file MP4, M4A sang MP3 đơn giản, dễ dùng, dành cho người lớn tuổi chuẩn bị nhạc duyệt văn nghệ." />
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#059669" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Segoe UI', 'Arial', sans-serif; }
+  .btn-shadow { box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+  .progress-bar-fill { transition: width 0.2s ease; }
+  input[type="text"]:focus, input[type="file"]:focus { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+  @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+  .pulse-soft { animation: pulse-soft 1.5s ease-in-out infinite; }
+</style>
+</head>
+<body class="min-h-screen" style="background-color:#FAF9F6;">
+
+<div class="max-w-2xl mx-auto px-4 py-8 sm:py-12">
+
+  <!-- Header -->
+  <header class="text-center mb-8">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-2" style="color:#1D4ED8;">🎵 Chuyển Đổi Nhạc Sang MP3</h1>
+    <p class="text-lg sm:text-xl text-gray-600">Dùng để chuẩn bị nhạc duyệt văn nghệ — đơn giản, dễ dùng</p>
+  </header>
+
+  <!-- BƯỚC 1: Chọn file -->
+  <section class="bg-white rounded-3xl shadow-lg p-6 sm:p-8 mb-6">
+    <h2 class="text-2xl font-bold mb-4" style="color:#059669;">Bước 1: Chọn nhạc cần chuyển đổi</h2>
+
+    <div id="dropZone" class="border-4 border-dashed rounded-2xl p-8 sm:p-10 text-center cursor-pointer transition"
+         style="border-color:#059669; background-color:#ECFDF5;">
+      <input type="file" id="fileInput" accept=".mp4,.m4a,audio/mp4,video/mp4,audio/x-m4a" multiple class="hidden" />
+      <div class="text-6xl mb-4">📂</div>
+      <button id="chooseBtn" type="button"
+        class="w-full sm:w-auto px-8 text-xl sm:text-2xl font-bold text-white rounded-2xl btn-shadow"
+        style="background-color:#059669; min-height:60px;">
+        BẤM VÀO ĐÂY ĐỂ CHỌN NHẠC (MP4, M4A)
+      </button>
+      <p class="text-lg text-gray-500 mt-4">Hoặc kéo và thả file vào đây</p>
+    </div>
+  </section>
+
+  <!-- BƯỚC 2: Danh sách bài hát -->
+  <section id="fileListSection" class="bg-white rounded-3xl shadow-lg p-6 sm:p-8 mb-6 hidden">
+    <h2 class="text-2xl font-bold mb-4" style="color:#059669;">Bước 2: Danh sách bài hát</h2>
+    <p class="text-lg text-gray-500 mb-4">Ông/Bà có thể sửa lại tên tiết mục cho dễ nhớ</p>
+    <div id="fileList" class="space-y-4"></div>
+  </section>
+
+  <!-- BƯỚC 3: Kết quả -->
+  <section id="resultSection" class="bg-white rounded-3xl shadow-lg p-6 sm:p-8 hidden">
+    <h2 class="text-2xl font-bold mb-4" style="color:#059669;">Bước 3: Nghe thử và tải về</h2>
+    <div id="resultList" class="space-y-5"></div>
+
+    <button id="downloadAllBtn"
+      class="hidden w-full mt-6 px-6 py-4 text-xl sm:text-2xl font-bold text-white rounded-2xl btn-shadow"
+      style="background-color:#1D4ED8; min-height:60px;">
+      ⬇️ TẢI TẤT CẢ VỀ MÁY
+    </button>
+  </section>
+
+  <footer class="text-center text-gray-400 text-base mt-10">
+    Mọi việc xử lý diễn ra ngay trên máy của Ông/Bà. File nhạc không gửi lên bất kỳ máy chủ nào.
+  </footer>
+</div>
+
+<script>
+  (function loadLame(primary, fallback) {
+    var s = document.createElement("script");
+    s.src = primary;
+    s.onerror = function () {
+      var s2 = document.createElement("script");
+      s2.src = fallback;
+      s2.onload = function () { startApp(); };
+      s2.onerror = function () {
+        console.error("Không thể tải thư viện xử lý âm thanh từ cả hai nguồn CDN.");
+        startApp();
+      };
+      document.head.appendChild(s2);
+    };
+    s.onload = function () { startApp(); };
+    document.head.appendChild(s);
+  })(
+    "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js",
+    "https://unpkg.com/lamejs@1.2.1/lame.min.js"
+  );
+
+  var appScriptLoaded = false;
+  function startApp() {
+    if (appScriptLoaded) return;
+    appScriptLoaded = true;
+    var appScript = document.createElement("script");
+    appScript.src = "app.js";
+    document.body.appendChild(appScript);
+  }
+</script>
+</body>
+</html>
